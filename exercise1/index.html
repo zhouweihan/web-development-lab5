@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Canvas 笑脸</title>
+    <style>
+        body { text-align: center; }
+        canvas { border: 2px solid #ccc; display: block; margin: 20px auto; }
+    </style>
+</head>
+<body>
+
+<h1>Canvas 笑脸</h1>
+<canvas id="myCanvas" width="300" height="300"></canvas>
+
+<script>
+    function drawSmiley() {
+        // 1. 获取 Canvas 元素和 2D 绘图上下文
+        const canvas = document.getElementById("myCanvas");
+        // 检查浏览器是否支持 Canvas
+        if (!canvas.getContext) {
+            alert("您的浏览器不支持 Canvas。");
+            return;
+        }
+        const ctx = canvas.getContext("2d");
+
+        // 定义圆心和半径
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const radius = 100;
+
+        // --- 绘制脸部 (黄色圆圈) ---
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2); // 绘制一个完整的圆
+        ctx.fillStyle = "yellow"; // 设置填充颜色
+        ctx.fill(); // 填充颜色
+        ctx.lineWidth = 4; // 设置边框宽度
+        ctx.strokeStyle = "black"; // 设置边框颜色
+        ctx.stroke(); // 绘制边框
+        ctx.closePath();
+
+        // --- 绘制左眼 ---
+        ctx.beginPath();
+        ctx.arc(centerX - 40, centerY - 30, 15, 0, Math.PI * 2);
+        ctx.fillStyle = "black";
+        ctx.fill();
+        ctx.closePath();
+
+        // --- 绘制右眼 ---
+        ctx.beginPath();
+        ctx.arc(centerX + 40, centerY - 30, 15, 0, Math.PI * 2);
+        ctx.fillStyle = "black";
+        ctx.fill();
+        ctx.closePath();
+
+        // --- 绘制嘴巴 (笑线) ---
+        ctx.beginPath();
+        // 绘制一个弧线，起始点在左下方，结束点在右下方
+        ctx.arc(centerX, centerY + 20, 60, 0, Math.PI, false);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "black";
+        ctx.stroke();
+        ctx.closePath();
+
+        // --- 绘制文字 ---
+        ctx.fillStyle = "black";
+        ctx.font = "20px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("The Canvas brought me to life!", centerX, centerY + radius + 30);
+    }
+
+    // 页面加载完成后立即执行绘图函数
+    window.onload = drawSmiley;
+</script>
+
+</body>
+</html>

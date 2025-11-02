@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML5 地理定位</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 5px; }
+        #geolocation { font-weight: bold; margin-top: 20px; color: #333; }
+    </style>
+</head>
+<body>
+
+<h1>HTML5 Geolocation 实验</h1>
+
+<p>点击按钮获取您的当前地理坐标：</p>
+<button onclick="getGeolocation()">Get Geolocation</button>
+<p id="geolocation">点击按钮获取位置信息...</p>
+
+<script src="geolocation.js"></script>
+
+</body>
+</html>

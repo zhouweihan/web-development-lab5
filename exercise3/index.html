@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage To-Do List</title>
+    <style>
+        /* 基础样式 */
+        body { background: linear-gradient(135deg, #153677, #4e085f); color: #fff; font-family: Arial, sans-serif; }
+        .container { width: 100%; max-width: 400px; background: #fff; margin: 100px auto 20px; padding: 40px 30px 70px; border-radius: 10px; }
+        .todo-app h2 { color: #002765; display: flex; align-items: center; margin-bottom: 20px; }
+        .row { display: flex; align-items: center; justify-content: space-between; background: #edeef0; border-radius: 30px; padding-left: 20px; margin-bottom: 25px; }
+        input { flex: 1; border: none; outline: none; background: transparent; padding: 10px; }
+        button { border: none; outline: none; padding: 10px 30px; background: #ff5945; color: #fff; font-size: 16px; cursor: pointer; border-radius: 40px; }
+
+        /* 列表样式 */
+        #list-container { padding: 0; }
+        #list-container li { list-style: none; font-size: 17px; padding: 12px 8px 12px 50px; user-select: none; cursor: pointer; position: relative; }
+
+        /* 列表项的未选中/选中状态 */
+        #list-container li::before { content: ''; position: absolute; height: 28px; width: 28px; border-radius: 50%; background-color: #edeef0; border: 1px solid #ccc; top: 12px; left: 10px; }
+        #list-container li.checked { color: #555; text-decoration: line-through; }
+        #list-container li.checked::before { background-color: #000; border: 1px solid #fff; }
+
+        /* 删除按钮样式 (×) */
+        #list-container li span { position: absolute; right: 0; top: 5px; width: 40px; height: 40px; font-size: 22px; color: #555; line-height: 40px; text-align: center; border-radius: 50%; }
+        #list-container li span:hover { background: #edeef0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="todo-app">
+        <h2>To-Do List</h2>
+        <div class="row">
+            <input type="text" id="input-box" placeholder="输入您的任务">
+            <button onclick="addTask()">添加任务</button>
+        </div>
+
+        <ul id="list-container">
+        </ul>
+    </div>
+</div>
+
+<script src="todo.js"></script>
+
+</body>
+</html>
